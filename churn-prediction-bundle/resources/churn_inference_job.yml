@@ -19,7 +19,7 @@ resources:
       tasks:
         - task_key: score_subscribers
           notebook_task:
-            notebook_path: ../src/churn_prediction_inference
+            notebook_path: ../src/churn_prediction_inference.py
             source: WORKSPACE
           max_retries: 1
           min_retry_interval_millis: 60000
