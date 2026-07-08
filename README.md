@@ -9,7 +9,7 @@ Two independent Databricks Asset Bundles for a media/streaming analytics platfor
 ETL pipeline that reads from two gold-layer tables, performs statistical analysis (z-scores, Pearson/Spearman correlations, percentile ranks, composite scoring) using NumPy and SciPy, and writes enriched results to `classic_hweaver_catalog.gold.content_engagement_stats`.
 
 **Source tables**
-- `classic_hweaver_catalog.gold.content_roi_metrics`
+- `classic_hweaver_catalog.silver.content_roi_metrics`
 - `classic_hweaver_catalog.gold.viewer_journey_funnel`
 
 **Output table**
