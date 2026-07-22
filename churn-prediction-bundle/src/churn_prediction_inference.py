@@ -95,9 +95,13 @@ print(f"Feature matrix: {X_score.shape[0]} users × {X_score.shape[1]} features"
 # DBTITLE 1,Generate churn predictions
 # ── Score all users ──────────────────────────────────────────────────────────
 df["churn_probability"] = model.predict_proba(X_score)[:, 1]
+# Clamp the dynamically-loaded threshold into the open interval (0.2, 0.6) so
+# the risk bins stay strictly monotonic even when the model's optimal_threshold
+# lands outside that range (pd.cut raises ValueError on non-increasing bins).
+risk_threshold = min(max(optimal_threshold, 0.2 + 1e-6), 0.6 - 1e-6)
 df["churn_risk"] = pd.cut(
     df["churn_probability"],
-    bins=[0, 0.2, optimal_threshold, 0.6, 1.0],
+    bins=[0, 0.2, risk_threshold, 0.6, 1.0],
     labels=["Low", "Medium", "High", "Critical"],
 )
 df["predicted_churn"] = (df["churn_probability"] >= optimal_threshold).astype(int)
@@ -119,11 +123,11 @@ display(results.head(20))
 # COMMAND ----------
 
 # DBTITLE 1,Save predictions to gold table
-from datetime import datetime
+from datetime import datetime, timezone
 
 # ── Prepare output DataFrame ─────────────────────────────────────────────────
 output = results.copy()
-output["scored_at"] = datetime.utcnow()
+output["scored_at"] = datetime.now(timezone.utc)
 output["model_run_id"] = latest_run_id
 output["threshold"] = optimal_threshold
 
