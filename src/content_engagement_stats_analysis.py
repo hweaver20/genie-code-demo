@@ -78,10 +78,13 @@ funnel_df.show(5, truncate=False)
 
 # Inner join on content_id
 joined_df = roi_df.join(funnel_df, on="content_id", how="inner")
-print(f"Joined rows: {joined_df.count()}")
 
-# Collect to pandas for numpy/scipy operations
+# Collect to pandas for numpy/scipy operations.
+# Safe here because the grain is one row per content_id (thousands of rows at
+# most), so the driver-side collect is bounded. If the source grain ever
+# changes, add a .limit() / move the stats into Spark before removing this note.
 pdf = joined_df.toPandas()
+print(f"Joined rows collected to pandas: {len(pdf)}")
 pdf.head()
 
 # COMMAND ----------
