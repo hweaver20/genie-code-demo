@@ -16,9 +16,8 @@ Reads from two gold-layer tables, performs statistical analysis (z-scores, Pears
 ## Project structure
 
 ```
-├── databricks.yml                              # DAB bundle configuration & job definition
+├── databricks.yml    # DAB bundle configuration
 └── src/
-    └── content_engagement_stats_analysis.py    # Analysis notebook
 ```
 
 ## Deployment
@@ -29,7 +28,4 @@ databricks bundle validate
 
 # Deploy to your target workspace
 databricks bundle deploy
-
-# Run the job
-databricks bundle run content_engagement_stats_job
 ```
